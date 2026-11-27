@@ -1,3 +1,6 @@
+# Event data: Stackgini's labelled set stays inside the event (brief, fine print)
+data/
+
 # Secrets: commit only the template
 .env
 .env.*

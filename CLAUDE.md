@@ -9,16 +9,16 @@ one pushback.
 
 1. `docs/PRD.md` governs scope: what we build and why.
 2. `docs/architecture.md` governs how: stack, components, agent memory, tools, the gate command.
-3. `docs/decisions.md` holds every locked decision as a dated `### D<n> — <title>` entry. A
+3. `docs/scoring-framework.md` governs the verdict: flags, impact levels, named conditions,
+   evidence levels and the verdict rule. Code and prompts read its values; they never restate them.
+   It is frozen: it changes only through a rule miss found by its own calibration (§12).
+4. `docs/decisions.md` holds every locked decision as a dated `### D<n> — <title>` entry. A
    decision changes only by a new entry naming the one it supersedes.
 
 A missing PRD or architecture doc is the first `/spec`: the owner brings the draft, the spec
 stage settles it.
 
 ## Workflow
-
-Bootstrap, once: `main` has no commits yet, so before the first `/spec` commit the harness
-to `main` and push it with `-u`, on owner approval. Branches cut from an unborn `main` orphan it.
 
 `spec` → `plan` → `build` → `review` → `ship`, one skill per stage in `.claude/skills/`
 (`/spec`, `/plan`, …). One outcome per stage; enter where the work already is. A skipped stage
